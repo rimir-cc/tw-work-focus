@@ -42,6 +42,10 @@ No. Actions are not transactional. A failing action shows a notice and leaves no
 
 With the same `wf.name` (group or recipe) the first one found wins. To override a shipped one, use the same //title// as the shadow; your tiddler then replaces it.
 
+!! Q: Hovering a group opens nothing, and the group shows an action's name.
+
+The group holds one tile, so there is nothing to choose from: it does not fan out, it carries that tile's name and sub line (the tooltip says "Group ▸ tile"), and releasing on it runs the tile. Add a second tile or a sub-group and it fans out again. In edit mode every group fans out.
+
 !! Q: Move does the wrong default.
 
 A group's default tile is the group's `wf.default` action. When it has several tiles, `wf.default-value` picks one. Move uses the day strip's `+1d` (Tmrw). The day strip rolls forward from today (Today, Tmrw, then the next three weekdays, then +1 wk), so on a Sunday it reads Today, Tmrw (Mon), Tue, Wed, Thu, +1 wk.

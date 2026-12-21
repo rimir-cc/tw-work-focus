@@ -26,7 +26,7 @@ The plugin knows nothing about your data. Areas, extra actions and extra groups 
 # Click the dock: the panel opens. Tabs appear when areas name different tabs. An area shows 5 items, then "+ N more".
 # Click an item to open it. The panel stays open, so you can triage.
 # Press an item, drag more than 5 pixels (touch: hold 400 ms, then drag). The ring opens on the side of the panel that faces free space.
-# Hover a group for 150 ms: its tiles fan out. Release on a tile to run it, or on a group to run its default tile. Esc, release elsewhere, or losing the window cancels.
+# Hover a group for 150 ms: its tiles fan out. Release on a tile to run it, or on a group to run its default tile. A group with a single tile does not fan out: it shows that tile's name (tooltip "Group ▸ tile"), and a release runs it. Esc, release elsewhere, or losing the window cancels.
 # The item stays in the panel with a mark ("→ Mon 9", "🔕 until Mon 9") until the next check.
 # Click outside the panel to close it. Esc closes it too.
 

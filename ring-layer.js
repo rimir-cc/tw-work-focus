@@ -455,15 +455,18 @@ RingLayerWidget.prototype.tileNode = function(rec, index) {
 	if(rec.kind === "add") {
 		node = this.addNode(rec);
 	} else {
-		node = el(doc, "div", "wf-tile wf-tile-" + rec.kind);
+		// a group with one tile does not fan out (release runs the tile): it carries the tile's name
+		// and sub line, so the ring says what a release does
+		var single = rec.kind === "group" && !edit && !fans(d) && d.tiles.length === 1 ? d.tiles[0] : null;
+		node = el(doc, "div", "wf-tile wf-tile-" + rec.kind + (single ? " wf-tile-single" : ""));
 		node.setAttribute("data-wf-kind", rec.kind);
-		node.setAttribute("title", d.caption);
+		node.setAttribute("title", single && single.caption !== d.caption ? d.caption + " ▸ " + single.caption : d.caption);
 		// edit mode: a hidden one says so in its sub line
-		var sub = edit && d.hidden ? "hidden" : (rec.kind === "group" ? "" : d.sub);
+		var sub = edit && d.hidden ? "hidden" : (single ? single.sub : (rec.kind === "group" ? "" : d.sub));
 		if(rec.kind === "group") {
 			node.setAttribute("data-wf-group", d.name);
 			node.appendChild(el(doc, "span", "wf-tile-icon", d.icon || "•"));
-			node.appendChild(el(doc, "span", "wf-tile-caption", d.caption));
+			node.appendChild(el(doc, "span", "wf-tile-caption", single ? single.caption : d.caption));
 			if(!edit && fans(d)) {
 				node.appendChild(el(doc, "span", "wf-tile-more", "▸"));
 			}
