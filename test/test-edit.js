@@ -82,6 +82,23 @@ describe("work-focus edit", function() {
 		expect(fn("[function[wf.config-title],<p>,<t>]", {p: prefix, t: "A \"quoted\" [[odd]] / name"})).toEqual([prefix + "a-quoted-odd-name-3"]);
 	});
 
+	it("an area with wf.dock: hide gets no dock chip but keeps its panel rows", function() {
+		put({title: "$:/test/wf/dk/item", tags: "WfDockHit"});
+		put({title: "$:/test/wf/dk/shown", tags: AREA_TAG, "wf.tab": "WfDock", "wf.filter": "[tag[WfDockHit]]"});
+		put({title: "$:/test/wf/dk/all", tags: AREA_TAG, "wf.tab": "WfDockAll", "wf.filter": "[tag[WfDockHit]]", "wf.dock": " hide "});
+		watch(SNAPSHOT);
+		check.write(wiki, new Date());
+		var IMP = "\\import " + S + "engine\n";
+		function eng(filter, vars) {
+			return wiki.filterTiddlers(filter, actions.variablesWidget(wiki, vars || {}, check.importWidget(wiki, IMP, widget)));
+		}
+		var dock = eng("[function[wf.dock-areas]]");
+		expect(dock).toContain("$:/test/wf/dk/shown");
+		expect(dock).not.toContain("$:/test/wf/dk/all");
+		expect(eng("[function[wf.rows],<a>]", {a: "$:/test/wf/dk/all"})).toEqual(["$:/test/wf/dk/item"]);
+		expect(eng("[function[wf.tab-count],<t>]", {t: "WfDockAll"})).toEqual(["1"]);
+	});
+
 	it("toggles and leaves edit mode", function() {
 		expect(fn("[function[wf.editing]]")).toEqual([]);
 		run("wf-edit-toggle");

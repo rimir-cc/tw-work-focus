@@ -30,6 +30,7 @@ Order = tag order. The first area whose filter returns an item claims it. Drafts
 |`caption` |Name in dock tooltip and panel |
 |`wf.filter` |Filter returning the item titles |
 |`wf.level` |`alert`, `warning` or `hint` (default `hint`). Dock order: alert, warning, hint |
+|`wf.dock` |`hide` keeps the area out of the dock (no chip, no count); the panel still lists it. Use it for broad areas such as an "All tasks" tab |
 |`wf.date-field` |Field the info parts and date actions use (variable `date-field`) |
 |`wf.tab` |Tab name; blank = "General". Placement is per tab: within a tab the first area in tag order takes an item; areas of other tabs list it as well |
 |`wf.info` |Space separated parts: `date-relative`, `date-relative:<field>`, `modified-ago`, `field:<name>` |

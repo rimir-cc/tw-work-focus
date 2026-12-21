@@ -57,8 +57,8 @@ type: text/vnd.tiddlywiki
 </span>
 <%if [<open>!match[yes]] %>
 <span class="wf-card-filter"><$text text={{{ [<area>get[wf.filter]trim[]] ~[[no filter yet]] }}}/></span>
-<$let df={{{ [<area>get[wf.date-field]trim[]!is[blank]addprefix[date field: ]] }}} info={{{ [<area>get[wf.info]enlist-input[]] :map[<currentTiddler>split[:]butfirst[]join[:]!is[blank]else<currentTiddler>] +[join[ · ]addprefix[info: ]] }}}>
-<%if [<df>] [<info>] +[!is[blank]first[]] %><span class="wf-card-meta"><$text text={{{ [<df>] [<info>] +[!is[blank]join[ · ]] }}}/></span><%endif%>
+<$let df={{{ [<area>get[wf.date-field]trim[]!is[blank]addprefix[date field: ]] }}} info={{{ [<area>get[wf.info]enlist-input[]] :map[<currentTiddler>split[:]butfirst[]join[:]!is[blank]else<currentTiddler>] +[join[ · ]addprefix[info: ]] }}} nodock={{{ [function[wf.dock-hidden],<area>then[not in dock]] }}}>
+<%if [<df>] [<info>] [<nodock>] +[!is[blank]first[]] %><span class="wf-card-meta"><$text text={{{ [<df>] [<info>] [<nodock>] +[!is[blank]join[ · ]] }}}/></span><%endif%>
 </$let>
 <%endif%>
 </$button>
@@ -73,6 +73,7 @@ type: text/vnd.tiddlywiki
 </$list>
 </div>
 </div>
+<label class="wf-fld wf-f-dock"><$checkbox tiddler=<<area>> field="wf.dock" checked="hide" unchecked="" default=""> Hide count from dock</$checkbox></label>
 </div>
 <label class="wf-fld"><span class="wf-label">Filter (which tiddlers)</span>
 <$edit-text tiddler=<<area>> field="wf.filter" tag="textarea" class="wf-in wf-code wf-f-filter" autoHeight="yes" minHeight="34px" rows="1" placeholder="[tag[Task]!status[done]]"/>
